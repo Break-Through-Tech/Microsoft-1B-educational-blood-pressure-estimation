@@ -1,0 +1,84 @@
+{
+  "id": "linear_regression_v1",
+  "display_name": "Linear regression (Group 1 features)",
+  "model_type": "linear_regression",
+  "input_type": "features",
+  "feature_version": "group1_v1",
+  "feature_names": [
+    "ppg_mean",
+    "ppg_std",
+    "ppg_skew",
+    "ppg_kurt",
+    "ppg_iqr",
+    "ppg_zcr",
+    "vpg_mean",
+    "vpg_std",
+    "vpg_skew",
+    "vpg_kurt",
+    "vpg_iqr",
+    "vpg_zcr",
+    "apg_mean",
+    "apg_std",
+    "apg_skew",
+    "apg_kurt",
+    "apg_iqr",
+    "apg_zcr"
+  ],
+  "models": {
+    "sbp": {
+      "file": "sbp.onnx",
+      "input_name": "features",
+      "output_name": "variable"
+    },
+    "dbp": {
+      "file": "dbp.onnx",
+      "input_name": "features",
+      "output_name": "variable"
+    }
+  },
+  "preprocessing": {
+    "sampling_rate_hz": 125,
+    "window_samples": 625,
+    "normalize": "per-window z-score: (x - mean) / std, population std (ddof=0)",
+    "reject_window_if": [
+      "std == 0 (flat window)",
+      "max absolute sample-to-sample difference of the z-scored window > 5"
+    ]
+  },
+  "feature_spec": {
+    "signals": {
+      "ppg": "the z-scored window (625 samples)",
+      "vpg": "np.diff(ppg), 624 samples",
+      "apg": "np.diff(ppg, n=2), 623 samples"
+    },
+    "stats_per_signal": {
+      "mean": "arithmetic mean",
+      "std": "population std (ddof=0)",
+      "skew": "scipy.stats.skew defaults (biased)",
+      "kurt": "scipy.stats.kurtosis defaults (excess, biased)",
+      "iqr": "75th minus 25th percentile, numpy linear interpolation",
+      "zcr": "sum(|diff(sign(x - mean(x)))|) / (2 * (len(x) - 1)), sign 0 counted as +1"
+    }
+  },
+  "test_metrics": {
+    "sbp": {
+      "mae_mmhg": 17.14,
+      "rmse_mmhg": 21.29,
+      "r2": 0.07,
+      "baseline_mae_mmhg": 17.84
+    },
+    "dbp": {
+      "mae_mmhg": 8.47,
+      "rmse_mmhg": 11.25,
+      "r2": 0.07,
+      "baseline_mae_mmhg": 8.89
+    }
+  },
+  "training": {
+    "train_windows": 424334,
+    "test_windows": 104473,
+    "records_total": 11998,
+    "split": "by recording (GroupShuffleSplit, random_state=42)"
+  },
+  "notes": "Educational demo, not a medical device."
+}

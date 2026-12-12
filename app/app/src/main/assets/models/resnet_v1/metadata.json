@@ -1,0 +1,28 @@
+{
+  "id": "resnet_v1",
+  "display_name": "ResNet (Raw Window)",
+  "model_type": "resnet",
+  "input_type": "raw_window",
+  "feature_version": "raw_window_v1",
+  "feature_names": [],
+  "models": {
+    "sbp": { "file": "sbp.onnx", "input_name": "features", "output_name": "output", "output_index": 0 },
+    "dbp": { "file": "dbp.onnx", "input_name": "features", "output_name": "output", "output_index": 1 }
+  },
+  "preprocessing": {
+    "sampling_rate_hz": 125,
+    "window_samples": 625,
+    "normalize": "per-window z-score",
+    "reject_window_if": [
+      "std == 0 (flat window)",
+      "max absolute sample-to-sample difference of the z-scored window > 5"
+    ]
+  },
+  "test_metrics": {
+    "sbp": { "mae_mmhg": 11.947 },
+    "dbp": { "mae_mmhg": 6.194 }
+  },
+  "target_mean": [129.48236083984375, 67.00572204589844],
+  "target_std": [22.394868850708008, 11.500981330871582],
+  "notes": "1D ResNet, raw PPG window input, single ONNX file outputs both SBP and DBP"
+}
