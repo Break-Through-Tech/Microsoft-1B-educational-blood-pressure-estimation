@@ -80,15 +80,46 @@
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
+### Phase 1 Results
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+| Model | Systolic RMSE | Diastolic RMSE |
+|---|---:|---:|
+| Linear Regression | 21.49 | 11.25 |
+| KNN | 21.96 | 12.20 |
+| SVR | 17.98 | 9.03 |
+| MLP | 22.46 | 10.56 |
+| AdaBoost | 20.75 | 11.17 |
+| Random Forest | 22.03 | 12.30 |
+| XGBoost | 20.82 | 10.89 |
 
-**Potential visualizations to include:**
+### Phase 2 Results
 
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+| Model | Systolic MAE | Diastolic MAE |
+|---|---:|---:|
+| LightGBM | 17.05 | 8.67 |
+| TCN | 16.63 | 8.14 |
+| **1D ResNet** | **11.95** | **6.19** |
+
+All error values are reported in mmHg. These results reflect the experiments reported in our project presentation. Differences in dataset splitting and model configurations should be considered when comparing performance across experiments.
+
+### Key Findings
+
+- ResNet achieved the lowest reported MAE for both systolic and diastolic blood pressure among our Phase 2 models.
+- Learning directly from PPG waveforms demonstrated potential for improving blood pressure estimation.
+- Systolic blood pressure was more difficult to predict than diastolic blood pressure.
+- Models tended to overestimate lower blood pressure values and underestimate higher blood pressure values.
+- The weighted loss experiment did not improve overall ResNet validation performance.
+- Additional feature engineering demonstrated potential for further model improvement.
+
+### Clinical Applicability
+
+Although ResNet demonstrated promising results, the model did not meet the referenced AAMI blood pressure error benchmark.
+
+Further improvements in prediction accuracy, patient-level validation, and clinical testing are necessary before this approach can be considered for clinical or commercial deployment.
+
+**Disclaimer:** This project is intended for educational and research purposes and should not be used for medical diagnosis or treatment.
+
+
 
 ---
 
@@ -111,12 +142,27 @@ This project is licensed under the MIT License.
 
 ---
 
-## 📄 **References** (Optional but encouraged)
+## 📄 **References** 
 
-Cite relevant papers, articles, or resources that supported your project.
+- [“Two heads are better than one” — Ensemble Methods in Machine Learning](https://medium.com/@mlingyi99/two-heads-are-better-than-one-ensemble-methods-in-machine-learning-42497dda752f)
+- [VTaC: A Benchmark Dataset of Ventricular Tachycardia Alarms from ICU Monitors](https://proceedings.neurips.cc/paper_files/paper/2023/file/7a53bf4e02022aad32a4019d41b3b476-Paper-Datasets_and_Benchmarks.pdf)
+- [PulseImpute: A Novel Benchmark Task for Pulsative Physiological Signal Imputation](https://proceedings.neurips.cc/paper_files/paper/2022/file/ac01e21bb14609416760f790dd8966ae-Paper-Datasets_and_Benchmarks.pdf)
+- [WildPPG: A Real-World PPG Dataset of Long Continuous Recordings](https://proceedings.neurips.cc/paper_files/paper/2024/file/0433292a3eb101df8f4d72a63f5410d4-Paper-Datasets_and_Benchmarks_Track.pdf)
+- [Neuro Psychology](https://neuropsychology.github.io/NeuroKit/functions/ppg.html)
+- [Exploring supervised machine learning models to estimate blood pressure using non-fiducial features of the photoplethysmogram (PPG) and its derivatives](https://pmc.ncbi.nlm.nih.gov/articles/PMC12511243/)
+- [A benchmark for machine-learning based non-invasive blood pressure estimation using photoplethysmogram](https://www.nature.com/articles/s41597-023-02020-6)
+  
 
 ---
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
+## 🙏 **Acknowledgements**
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+We would like to thank Break Through Tech AI and Microsoft for providing us with the opportunity to work on this project.
+
+A special thank you to:
+
+- Anshul Rehpade our AI Studio Coach
+- Wee Hyong Tok our Challenge Advisor
+- Fatima Rafique our Challenge Advisor
+
+We deeply value their guidance, technical feedback, mentorship, and support throughout this project. Furthermore, we wish to acknowledge all team members for their collaboration, dedication, and commitment to the project's success.
