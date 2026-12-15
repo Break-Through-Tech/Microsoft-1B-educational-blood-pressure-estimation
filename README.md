@@ -30,12 +30,16 @@
 
 ### Prerequisites
 
-- Python 3
+- Python 3.10 or newer (Python 3.12 recommended)
 - Git
-- Jupyter Notebook or Visual Studio Code
+- Jupyter Notebook or Visual Studio Code with Jupyter support
 - The UCI Cuff-Less Blood Pressure Estimation dataset
 
-A GPU is recommended for training the deep learning models.
+A GPU is recommended but not required for training the deep learning models. All required Python dependencies can be installed using:
+
+```bash
+pip install -r requirements.txt
+```
 
 ### Step 1: Clone the Repository
 
