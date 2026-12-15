@@ -234,15 +234,6 @@ The final model configuration included:
 
 A weighted loss approach was also investigated to address less common blood pressure ranges. However, the unweighted model achieved better combined validation MAE and was selected as the final solution.
 
-## 💻 Code Highlights
-
-| Notebook/File | Description |
-|---|---|
-| `Main_Code.ipynb` | Final PPG-only ResNet, data preprocessing, recording-level splitting, XGBoost comparison, and model evaluation. |
-| `Resnet_with_ECG.ipynb` | ResNet experiment incorporating both PPG and ECG signals, including preprocessing, training, and evaluation. |
-| `requirements.txt` | Python dependencies required to run the project notebooks. |
-| `README.md` | Project documentation, setup instructions, methodology, results, and limitations. |
-
 ### Evaluation Metrics
 
 Model performance was evaluated using the following regression metrics:
@@ -251,6 +242,14 @@ Model performance was evaluated using the following regression metrics:
 - Root Mean Squared Error (RMSE): Places greater emphasis on larger prediction errors.
 - R² Score: Measures how much of the variation in the target values is explained by the model.
 
+## 💻 Code Highlights
+
+| Notebook/File | Description |
+|---|---|
+| `Main_Code.ipynb` | Final PPG-only ResNet, data preprocessing, recording-level splitting, XGBoost comparison, and model evaluation. |
+| `Resnet_with_ECG.ipynb` | ResNet experiment incorporating both PPG and ECG signals, including preprocessing, training, and evaluation. |
+| `requirements.txt` | Python dependencies required to run the project notebooks. |
+| `README.md` | Project documentation, setup instructions, methodology, results, and limitations. |
 
 ---
 
