@@ -18,10 +18,9 @@
 ## 🎯 **Project Highlights**
 
 - Developed an educational machine learning prototype to estimate systolic and diastolic blood pressure using photoplethysmography (PPG) signals.
-- Processed 528,807 usable five-second signal windows for the final modeling pipeline.
+- Processed 528,807 usable five-second signal windows and implemented recording-level dataset splitting to reduce the risk of data leakage.
 - Explored traditional machine learning and deep learning approaches, including Random Forest, SVR, XGBoost, LightGBM, TCN, and ResNet.
 - Selected a PPG-only 1D ResNet as our final model, achieving a systolic MAE of 11.947 mmHg and a diastolic MAE of 6.194 mmHg on the held-out test set.
-- Implemented recording-level dataset splitting to reduce the risk of data leakage between training, validation, and testing.
 - Investigated feature engineering, blood pressure calibration, ECG integration, and weighted loss to better understand their effects on model performance.
 
 ---
@@ -235,6 +234,15 @@ The final model configuration included:
 
 A weighted loss approach was also investigated to address less common blood pressure ranges. However, the unweighted model achieved better combined validation MAE and was selected as the final solution.
 
+## 💻 Code Highlights
+
+| Notebook/File | Description |
+|---|---|
+| `Main_Code.ipynb` | Final PPG-only ResNet, data preprocessing, recording-level splitting, XGBoost comparison, and model evaluation. |
+| `Resnet_with_ECG.ipynb` | ResNet experiment incorporating both PPG and ECG signals, including preprocessing, training, and evaluation. |
+| `requirements.txt` | Python dependencies required to run the project notebooks. |
+| `README.md` | Project documentation, setup instructions, methodology, results, and limitations. |
+
 ### Evaluation Metrics
 
 Model performance was evaluated using the following regression metrics:
@@ -293,20 +301,20 @@ Further improvements in prediction accuracy, patient-level validation, and clini
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
-
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+- Evaluate the model using datasets with reliable patient identifiers to verify patient-level separation.
+- Improve prediction accuracy for unusually high and low blood pressure values.
+- Explore additional datasets to evaluate model generalization.
+- Conduct a controlled comparison of PPG-only and PPG + ECG models using consistent preprocessing and dataset splits.
+- Further investigate feature engineering, model architectures, and hyperparameter optimization.
+- Explore calibrated blood pressure estimation as a separate approach.
 
 ---
 
 ## 📝 **License**
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
+This project's source code is licensed under the [MIT License](LICENSE).
 
-**Example:**
-This project is licensed under the MIT License.
+The Cuff-Less Blood Pressure Estimation dataset is licensed separately under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). Please refer to the original dataset source for its licensing and attribution requirements.
 
 ---
 
@@ -321,10 +329,8 @@ This project is licensed under the MIT License.
 - [A benchmark for machine-learning based non-invasive blood pressure estimation using photoplethysmogram](https://www.nature.com/articles/s41597-023-02020-6)
   
 
----
-This project's source code is licensed under the [MIT License](LICENSE).
 
-The Cuff-Less Blood Pressure Estimation dataset is licensed separately under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). Please refer to the original dataset source for its licensing and attribution requirements.
+
 ---
 
 ## 🙏 **Acknowledgements**
