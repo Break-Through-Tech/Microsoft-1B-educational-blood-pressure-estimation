@@ -1,9 +1,5 @@
 # AI Studio Challenge CufflessAI: An Educational Blood Pressure Estimation
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
-
----
-
 ### 👥 **Team Members**
 
 | Name                | GitHub Handle | Contribution                                                             |
@@ -12,7 +8,7 @@
 | Anitra Ogashi       | @ao-hello     | __                                                                       |
 | Gabe Shah           | @gabeashah    | __                                                                       |
 | Jade Pham           | @jadepham71   | __                                                                       |
-| Jayden Allen        | @TechJay7     | __                                                                       |
+| Jayden Allen        | @TechJay7     | Random Forest development and hyperparameter tuning, PPG feature engineering, calibrated blood pressure estimation, PPG + ECG ResNet experimentation, and data preprocessing and model comparison documentation.                                                                       |
 | Moyin Ogunjobi      | @_            | __                                                                       |
 | Pooja Parthasarathy | @poojabio     | __                                                                       |
 | Tishan Ranashinghe  | @tishanr      | __                                                                       |
@@ -21,59 +17,227 @@
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Developed an educational machine learning prototype to estimate systolic and diastolic blood pressure using photoplethysmography (PPG) signals.
+- Processed 528,807 usable five-second signal windows for the final modeling pipeline.
+- Explored traditional machine learning and deep learning approaches, including Random Forest, SVR, XGBoost, LightGBM, TCN, and ResNet.
+- Selected a PPG-only 1D ResNet as our final model, achieving a systolic MAE of 11.947 mmHg and a diastolic MAE of 6.194 mmHg on the held-out test set.
+- Implemented recording-level dataset splitting to reduce the risk of data leakage between training, validation, and testing.
+- Investigated feature engineering, blood pressure calibration, ECG integration, and weighted loss to better understand their effects on model performance.
 
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
+### Prerequisites
 
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+- Python 3
+- Git
+- Jupyter Notebook or Visual Studio Code
+- The UCI Cuff-Less Blood Pressure Estimation dataset
+
+A GPU is recommended for training the deep learning models.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Break-Through-Tech/Microsoft-1B-educational-blood-pressure-estimation.git
+cd Microsoft-1B-educational-blood-pressure-estimation
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Activate the environment on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Download the Dataset
+
+Download the Cuff-Less Blood Pressure Estimation dataset from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/340/cuff).
+
+Extract the dataset and place the MATLAB data files in the data directory. Update the dataset paths in the notebooks if necessary.
+
+### Step 5: Run the Notebooks
+
+Open the notebooks directory using Jupyter Notebook or Visual Studio Code.
+
+Select the notebook corresponding to the model you wish to reproduce and run its cells in order. The notebooks cover data preprocessing, feature extraction where applicable, model training, and performance evaluation.
+
+Training time may vary depending on the model and available hardware.
 
 ---
 
 ## 🏗️ **Project Overview**
 
-**Describe:**
+CufflessAI was developed in collaboration with Microsoft as part of the Fall 2026 Break Through Tech AI Studio program.
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+The objective of this project was to explore whether machine learning could estimate systolic and diastolic blood pressure using photoplethysmography (PPG) signals without relying on a traditional blood pressure cuff during prediction.
+
+PPG is an optical measurement that detects changes in blood volume within tissue. This technology is commonly found in devices such as pulse oximeters and wearable fitness trackers. By analyzing the characteristics of these signals, machine learning models may be able to identify patterns associated with blood pressure.
+
+Throughout the project, our team explored traditional regression models, feature engineering techniques, and deep learning architectures to determine which approaches were most effective for blood pressure estimation.
+
+Our final solution was a one-dimensional Residual Neural Network (1D ResNet) that learns directly from PPG waveforms to estimate both systolic and diastolic blood pressure.
+
+The project was designed as an educational machine learning prototype to explore the potential and limitations of cuffless blood pressure estimation, rather than to develop a clinically approved medical device.
 
 ---
 
 ## 📊 **Data Exploration**
 
-**You might consider describing the following (as applicable):**
+### Dataset
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+Our team used the [Cuff-Less Blood Pressure Estimation dataset](https://archive.ics.uci.edu/dataset/340/cuff) from the UCI Machine Learning Repository.
 
-**Potential visualizations to include:**
+The dataset contains physiological signal recordings stored in MATLAB files and includes three signal channels:
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+| Signal | Description | Sampling Rate |
+|---|---|---:|
+| PPG | Photoplethysmography | 125 Hz |
+| ABP | Arterial Blood Pressure | 125 Hz |
+| ECG | Electrocardiography | 125 Hz |
+
+PPG was used as the primary input for blood pressure prediction, while ABP was used to generate reference systolic and diastolic blood pressure labels. ECG was also explored in a separate model experiment.
+
+### Data Preprocessing
+
+For the final model, the recordings were divided into five-second windows, with each window containing 625 samples.
+
+The preprocessing pipeline included:
+
+- Loading physiological signal recordings from the four dataset parts.
+- Segmenting recordings into five-second windows.
+- Extracting systolic and diastolic blood pressure labels from ABP peaks and valleys.
+- Filtering invalid, flat, or noisy signals.
+- Applying z-score normalization to individual PPG windows.
+
+After preprocessing, the final pipeline contained 528,807 usable windows.
+
+### Feature Engineering
+
+Several traditional machine learning experiments relied on manually extracted PPG features rather than complete waveforms.
+
+For the Random Forest experiments, 12 features were extracted, including measurements related to:
+
+- Heart rate
+- Pulse width
+- Rise time
+- Pulse area
+- Waveform steepness
+- Statistical signal characteristics
+
+Different feature combinations and window lengths of five and ten seconds were explored. Extracted features were cached to reduce repeated preprocessing and improve experimentation efficiency.
+
+Unlike the traditional machine learning approaches, the final ResNet learned features directly from normalized PPG waveforms without requiring a separate handcrafted feature vector.
+
+### Training, Validation, and Test Split
+
+The final model used GroupShuffleSplit to divide the dataset by recording groups, targeting a 60/20/20 split.
+
+| Dataset Split | Number of Windows |
+|---|---:|
+| Training | 319,853 |
+| Validation | 104,396 |
+| Testing | 104,558 |
+| **Total** | **528,807** |
+
+Recording groups were kept separate to reduce the risk of data leakage between the training, validation, and test sets.
+
+Because reliable patient identifiers were unavailable, complete patient-level separation could not be guaranteed.
+
+### Data Challenges and Observations
+
+One challenge was ensuring that noisy or invalid physiological signals did not negatively affect model training. Another was the difficulty of predicting unusually high or low blood pressure values.
+
+Our experiments also used different preprocessing techniques, input features, window lengths, and dataset splits. These differences were considered when interpreting and comparing model performance.
 
 ---
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
+### Baseline Model
 
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+A mean prediction baseline was used to establish a reference for model performance. This baseline predicted the mean systolic and diastolic blood pressure values from the training dataset.
+
+The baseline helped determine whether more complex models were learning meaningful relationships between physiological signals and blood pressure.
+
+### Phase 1: Traditional Machine Learning
+
+During the initial phase of the project, our team explored several machine learning models:
+
+- Linear Regression
+- K-Nearest Neighbors (KNN)
+- Support Vector Regression (SVR)
+- Multilayer Perceptron (MLP)
+- AdaBoost
+- Random Forest
+- XGBoost
+
+These experiments helped establish initial performance expectations and identify the limitations of traditional modeling approaches.
+
+### Phase 2: Advanced Modeling
+
+Our team explored additional modeling approaches, including:
+
+- Light Gradient Boosting Machine (LightGBM)
+- Temporal Convolutional Network (TCN)
+- One-Dimensional Residual Neural Network (1D ResNet)
+
+These experiments allowed us to investigate both feature-based prediction and direct waveform learning.
+
+### PPG + ECG ResNet
+
+An additional ResNet experiment was conducted to investigate whether incorporating ECG alongside PPG could improve blood pressure estimation.
+
+This experiment used ten-second windows containing 1,250 samples per channel, resulting in 261,654 usable windows.
+
+The model was evaluated using a check set containing 13,777 windows. Differences in architecture, preprocessing, and dataset splitting prevented a controlled comparison with the final PPG-only ResNet.
+
+### Final Model: PPG-Only 1D ResNet
+
+The final model selected by our team was an unweighted 1D ResNet that uses normalized PPG waveforms as its input.
+
+The model uses convolutional layers and residual connections to learn waveform characteristics associated with systolic and diastolic blood pressure. Pooling layers summarize the learned features before the model produces two blood pressure estimates.
+
+The final model configuration included:
+
+| Configuration | Value |
+|---|---|
+| Architecture | 1D ResNet |
+| Input Signal | PPG only |
+| Window Length | 5 seconds |
+| Input Samples | 625 |
+| Output | Systolic and diastolic blood pressure |
+| Training Epochs | 50 |
+| Best Checkpoint | Epoch 44 |
+| Model Selection Metric | Validation MAE |
+
+A weighted loss approach was also investigated to address less common blood pressure ranges. However, the unweighted model achieved better combined validation MAE and was selected as the final solution.
+
+### Evaluation Metrics
+
+Model performance was evaluated using the following regression metrics:
+
+- Mean Absolute Error (MAE): Measures the average absolute difference between predicted and reference blood pressure.
+- Root Mean Squared Error (RMSE): Places greater emphasis on larger prediction errors.
+- R² Score: Measures how much of the variation in the target values is explained by the model.
 
 
 ---
@@ -153,6 +317,10 @@ This project is licensed under the MIT License.
 - [A benchmark for machine-learning based non-invasive blood pressure estimation using photoplethysmogram](https://www.nature.com/articles/s41597-023-02020-6)
   
 
+---
+This project's source code is licensed under the [MIT License](LICENSE).
+
+The Cuff-Less Blood Pressure Estimation dataset is licensed separately under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). Please refer to the original dataset source for its licensing and attribution requirements.
 ---
 
 ## 🙏 **Acknowledgements**
