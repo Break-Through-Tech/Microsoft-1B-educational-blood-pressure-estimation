@@ -6,8 +6,10 @@ matplotlib>=3.7,<4
 torch>=2.5,<3
 scikit-learn
 xgboost
+lightgbm
 mat73
 neurokit2
 joblib
+seaborn
 ipython
 jupyter
