@@ -137,6 +137,8 @@ After preprocessing, the final pipeline contained 528,807 usable windows.
 
 Several traditional machine learning experiments relied on manually extracted PPG features rather than complete waveforms.
 
+#### Random Forest
+
 For the Random Forest experiments, 12 features were extracted, including measurements related to:
 
 - Heart rate
@@ -148,7 +150,7 @@ For the Random Forest experiments, 12 features were extracted, including measure
 
 Different feature combinations and window lengths of five and ten seconds were explored. Extracted features were cached to reduce repeated preprocessing and improve experimentation efficiency.
 
-#### KNN Features
+#### KNN
 
 The KNN model predicts a window's blood pressure from the training windows whose features are most similar, so the features decide what the model can "see." KNN weighs every feature equally when it measures similarity, so the goal was a small set of features that each carry some blood pressure information. Because every PPG window was z-scored, each window's mean is 0 and its standard deviation is 1, so amplitude carries no information. Only the timing and shape of the pulse are left to measure.
 
@@ -301,6 +303,8 @@ All error values are reported in mmHg. These results reflect the experiments rep
 - Models tended to overestimate lower blood pressure values and underestimate higher blood pressure values.
 - The weighted loss experiment did not improve overall ResNet validation performance.
 - Additional feature engineering demonstrated potential for further model improvement.
+- KNN with handcrafted PPG features performed about the same as the mean prediction baseline, suggesting the features carried little blood pressure information on their own.
+- The TCN, which learns directly from PPG waveforms, was about 7% more accurate than the mean prediction baseline but did not meet the AAMI error standard.
 
 ### Clinical Applicability
 
