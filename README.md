@@ -15,6 +15,7 @@
 | Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
 | Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
 | Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+| Tishan Ranashinghe | @tishanr   | Built the baseline linear regression model for cuffless blood pressure estimation from PPG signals, extracting 18 statistical features from the PPG waveform and its first and second derivatives; developed an Android app (Kotlin, Jetpack Compose) that runs ONNX models for systolic and diastolic prediction, including DEMO mode that replays held-out UCI test windows with ground truth comparison and LIVE mode that captures PPG from phone camera and flashlight in real time.
 
 ---
 
