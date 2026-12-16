@@ -6,7 +6,7 @@
 |---------------------|---------------|--------------------------------------------------------------------------|
 | Alexi Casco         | @alexileic    | __                                                                       |
 | Anitra Ogashi       | @ao-hello     | __                                                                       |
-| Gabe Shah           | @gabeashah    | __                                                                       |
+| Gabe Shah           | @gabeashah    | Foundational data preprocessing and collaborative refinement, XGBoost development and tuning, 1D ResNet development and CUDA-accelerated training, PPG feature engineering, model optimization, prediction bias analysis, and performance evaluation.                                                                   |
 | Jade Pham           | @jadepham71   | __                                                                       |
 | Jayden Allen        | @TechJay7     | Random Forest development and hyperparameter tuning, PPG feature engineering, calibrated blood pressure estimation, PPG + ECG ResNet experimentation, and data preprocessing and model comparison documentation.                                                                       |
 | Moyin Ogunjobi      | @_            | __                                                                       |
