@@ -11,7 +11,7 @@
 | Jayden Allen        | @TechJay7     | Random Forest development and hyperparameter tuning, PPG feature engineering, calibrated blood pressure estimation, PPG + ECG ResNet experimentation, and data preprocessing and model comparison documentation.                                                                       |
 | Moyin Ogunjobi      | @_            | __                                                                       |
 | Pooja Parthasarathy | @poojabio     | __                                                                       |
-| Tishan Ranashinghe  | @tishanr      | __                                                                       |
+| Tishan Ranashinghe  | @tishanr      | Built the baseline linear regression model for cuffless blood pressure estimation from PPG signals, extracting 18 statistical features from the PPG waveform and its first and second derivatives; developed an Android app (Kotlin, Jetpack Compose) that runs ONNX models for systolic and diastolic prediction, including DEMO mode that replays held-out UCI test windows with ground truth comparison and LIVE mode that captures PPG from phone camera and flashlight in real time.                                |
 
 ---
 
