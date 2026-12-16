@@ -148,6 +148,18 @@ For the Random Forest experiments, 12 features were extracted, including measure
 
 Different feature combinations and window lengths of five and ten seconds were explored. Extracted features were cached to reduce repeated preprocessing and improve experimentation efficiency.
 
+#### KNN Features
+
+The KNN model predicts a window's blood pressure from the training windows whose features are most similar, so the features decide what the model can "see." KNN weighs every feature equally when it measures similarity, so the goal was a small set of features that each carry some blood pressure information. Because every PPG window was z-scored, each window's mean is 0 and its standard deviation is 1, so amplitude carries no information. Only the timing and shape of the pulse are left to measure.
+
+Eleven features were extracted from each window:
+
+- **Beat timing** (from the detected peak and foot of each pulse): heart rate, heart rate variability, rise time, fall time, and pulse width at half height. Heart rate, rise time, fall time, and pulse width use the median across beats, so one badly detected beat cannot distort them.
+- **Whole-window shape:** skewness, kurtosis, and the steepest upslope.
+- **Derivative shape:** the skewness of the first derivative (VPG), and the skewness and interquartile range of the second derivative (APG). These come from the non-fiducial features paper listed in our references.
+
+Features were selected using the training data only, to avoid data leakage. A feature was kept if its Spearman correlation with systolic or diastolic blood pressure was at least 0.1, and no pair of features was similar enough to count as a near-duplicate (correlation above 0.9). Heart rate variability was dropped (0.07), leaving 10 features. Every link was weak: the strongest were VPG skewness with systolic BP (0.25), fall time with systolic BP (0.23), and APG interquartile range with diastolic BP (0.21).
+
 Unlike the traditional machine learning approaches, the final ResNet learned features directly from normalized PPG waveforms without requiring a separate handcrafted feature vector.
 
 ### Training, Validation, and Test Split
