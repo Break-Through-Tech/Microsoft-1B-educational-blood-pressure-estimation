@@ -250,8 +250,12 @@ Model performance was evaluated using the following regression metrics:
 | `Resnet_with_ECG.ipynb` | ResNet experiment incorporating both PPG and ECG signals, including preprocessing, training, and evaluation. |
 | `requirements.txt` | Python dependencies required to run the project notebooks. |
 | `README.md` | Project documentation, setup instructions, methodology, results, and limitations. |
+| `Sept.ipynb` (`Anitra` branch) | Early data exploration: 5-second windows, SBP/DBP labels from ABP peaks, cleaning rules, and EDA plots. |
+| `KNN_Final.ipynb` (`Anitra` branch) | KNN feature engineering and selection, k tuning, and final test results. |
+| `TCN.ipynb` (`Anitra` branch) | TCN trained on raw PPG windows, six training runs, test results, and findings. |
 
 ---
+Each team member's model notebooks live on their own branch, named after them, rather than on `main`. To find one, switch to that person's branch on this GitHub's repository. Notebooks in the table above that list a branch are on that branch.
 
 ## 📈 **Results & Key Findings**
 
