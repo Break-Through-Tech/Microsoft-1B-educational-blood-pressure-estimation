@@ -5,7 +5,7 @@
 | Name                | GitHub Handle | Contribution                                                             |
 |---------------------|---------------|--------------------------------------------------------------------------|
 | Alexi Casco         | @alexileic    | __                                                                       |
-| Anitra Ogashi       | @ao-hello     | __                                                                       |
+| Anitra Ogashi       | @ao-hello     | Early data exploration and visualization (windowing, ABP-based SBP/DBP labels, cleaning, EDA), a fix to the shared preprocessing so cleaned data was saved, KNN feature engineering and selection, KNN development and tuning, TCN development, training, and evaluation, and comparison of KNN and TCN results against a published UCI benchmark.                                                                       |
 | Gabe Shah           | @gabeashah    | Foundational data preprocessing and collaborative refinement, XGBoost development and tuning, 1D ResNet development and CUDA-accelerated training, PPG feature engineering, model optimization, prediction bias analysis, and performance evaluation.                                                                   |
 | Jade Pham           | @jadepham71   | __                                                                       |
 | Jayden Allen        | @TechJay7     | Random Forest development and hyperparameter tuning, PPG feature engineering, calibrated blood pressure estimation, PPG + ECG ResNet experimentation, and data preprocessing and model comparison documentation.                                                                       |
