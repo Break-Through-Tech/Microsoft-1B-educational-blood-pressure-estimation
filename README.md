@@ -9,7 +9,7 @@
 | Gabe Shah           | @gabeashah    | Foundational data preprocessing and collaborative refinement, XGBoost development and tuning, 1D ResNet development and CUDA-accelerated training, PPG feature engineering, model optimization, prediction bias analysis, and performance evaluation.                                                                   |
 | Jade Pham           | @jadepham71   | __                                                                       |
 | Jayden Allen        | @TechJay7     | Random Forest development and hyperparameter tuning, PPG feature engineering, calibrated blood pressure estimation, PPG + ECG ResNet experimentation, and data preprocessing and model comparison documentation.                                                                       |
-| Moyin Ogunjobi      | @_            | __                                                                       |
+| Moyinoluwa Ogunjobi | @moyin-oa     | AdaBoost development, hyperparameter tuning, and evaluation; record-level validation split with leakage checks; evaluation with MAE, RMSE, R², and MASE; comparison against a published UCI benchmark; and feature importance analysis. |
 | Pooja Parthasarathy | @poojabio     | Built initial supervised approaches using the MLP including multiple architecture setups, hyperparameter fine-tuning and regularization implementations on train/validation/test datasets. Collaborated on constructing LightGBM based models to test prediction metrics and synthesize final model. Contributed to initial EDA including literature review.                                                           |
 | Tishan Ranashinghe  | @tishanr      | Built the baseline linear regression model for cuffless blood pressure estimation from PPG signals, extracting 18 statistical features from the PPG waveform and its first and second derivatives; developed an Android app (Kotlin, Jetpack Compose) that runs ONNX models for systolic and diastolic prediction, including DEMO mode that replays held-out UCI test windows with ground truth comparison and LIVE mode that captures PPG from phone camera and flashlight in real time.                                |
 
@@ -162,6 +162,10 @@ Eleven features were extracted from each window:
 
 Features were selected using the training data only, to avoid data leakage. A feature was kept if its Spearman correlation with systolic or diastolic blood pressure was at least 0.1, and no pair of features was similar enough to count as a near-duplicate (correlation above 0.9). Heart rate variability was dropped (0.07), leaving 10 features. Every link was weak: the strongest were VPG skewness with systolic BP (0.25), fall time with systolic BP (0.23), and APG interquartile range with diastolic BP (0.21).
 
+#### AdaBoost
+
+AdaBoost used the 18 statistical features from the baseline linear regression: the mean, standard deviation, skewness, kurtosis, and interquartile range of the PPG window and of its first (VPG) and second (APG) derivatives. Because every PPG window is z-scored, the PPG mean and standard deviation are the same for every window, so the model could not learn anything from them.
+
 Unlike the traditional machine learning approaches, the final ResNet learned features directly from normalized PPG waveforms without requiring a separate handcrafted feature vector.
 
 ### Training, Validation, and Test Split
@@ -208,6 +212,15 @@ During the initial phase of the project, our team explored several machine learn
 - XGBoost
 
 These experiments helped establish initial performance expectations and identify the limitations of traditional modeling approaches.
+
+#### AdaBoost
+
+AdaBoost builds a sequence of small decision trees, where each new tree focuses on the windows the earlier trees predicted worst. One model was trained for systolic and one for diastolic blood pressure.
+
+- **Split:** the same record-level GroupShuffleSplit as the baseline (80% train, 20% test), with 20% of the training records held out again as a validation set. Checks confirmed no record appears in more than one set.
+- **Tuning:** tree depth (3, 5), learning rate (0.05, 0.1, 0.5), and number of trees (50, 100, 200), scored on validation MAE. To keep the search fast, it used a random 25% of the training records.
+- **Best settings:** depth 5, learning rate 0.05, 50 trees for both targets. Adding more trees made validation error worse, because AdaBoost kept focusing on windows with extreme blood pressure labels.
+- **Final model:** retrained on all training records and scored once on the test set.
 
 ### Phase 2: Advanced Modeling
 
@@ -267,6 +280,7 @@ Model performance was evaluated using the following regression metrics:
 | `Sept.ipynb` (`Anitra` branch) | Early data exploration: 5-second windows, SBP/DBP labels from ABP peaks, cleaning rules, and EDA plots. |
 | `KNN_Final.ipynb` (`Anitra` branch) | KNN feature engineering and selection, k tuning, and final test results. |
 | `TCN.ipynb` (`Anitra` branch) | TCN trained on raw PPG windows, six training runs, test results, and findings. |
+| `moyin_models.ipynb` (`moyin` branch) | AdaBoost: record-level validation split, shared evaluation function, tuning, test results, comparison with the published UCI benchmark, and feature importance. |
 
 ---
 Each team member's model notebooks live on their own branch, named after them, rather than on `main`. To find one, switch to that person's branch on this GitHub's repository. Notebooks in the table above that list a branch are on that branch.
@@ -304,6 +318,7 @@ All error values are reported in mmHg. These results reflect the experiments rep
 - The weighted loss experiment did not improve overall ResNet validation performance.
 - Additional feature engineering demonstrated potential for further model improvement.
 - KNN with handcrafted PPG features performed about the same as the mean prediction baseline, suggesting the features carried little blood pressure information on their own.
+- AdaBoost reached a systolic MAE of 16.70 mmHg and a diastolic MAE of 8.62 mmHg, about 6% and 3% better than the mean prediction baseline. This matches the AdaBoost result published for the UCI dataset (16.86 and 8.67 mmHg). The features AdaBoost relied on most were the PPG interquartile range and VPG kurtosis for systolic, and PPG skewness and VPG kurtosis for diastolic.
 - The TCN, which learns directly from PPG waveforms, was about 7% more accurate than the mean prediction baseline but did not meet the AAMI error standard.
 
 ### Clinical Applicability
